@@ -1,8 +1,18 @@
 plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
     id("com.autonomousapps.build-health") version "3.5.1"
+    id 'com.gradle.develocity' version '4.6.2'
 }
 
-rootProject.name = 'grpc-hello'
+develocity {
+    server = "https://dpeuniversity-develocity.gradle.com/"
+
+    buildScan {
+        projectId = '$user-anders.raberg@gmail.com'
+        publishing.onlyIf { false }
+    }
+}
+
 
 include 'server'
 include 'client'

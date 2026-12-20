@@ -1,5 +1,5 @@
 plugins {
-    id("com.netflix.nebula.ospackage") version "12.2.0"
+    id("com.netflix.nebula.ospackage") version "12.1.1"
     id 'application'
 }
 
@@ -28,6 +28,32 @@ tasks.register("createRpm", Rpm) {
             //into appName
         }
     }
+    user = "myuser"
+    group = "mygrrrrr"
+    postInstall = file("data/pi.sh")
 
     into "/opt/my-suite"
+}
+
+abstract class MyTask extends DefaultTask {
+
+    @InputFiles
+    abstract ConfigurableFileCollection getInputFiles()
+
+    @TaskAction
+    void myAction() {
+        inputFiles.each {
+            println(it)
+        }
+    }
+}
+
+def myCopy = tasks.register("taskA", Copy) {
+    from layout.projectDirectory.dir("data")
+    into layout.buildDirectory.dir("datacopy")
+}
+
+tasks.register("taskB", MyTask) {
+    dependsOn myCopy
+    inputFiles.from(myCopy)
 }
